@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - PlaniFly{% endblock %}
+{% block data_page %}dashboard-admin{% endblock %}
+{% block topbar_title %}Panel administrativo{% endblock %}
+
+{% block content %}
+<section class="dashboard-welcome">
+  <div>
+    <span class="eyebrow light">Resumen de hoy</span>
+    <h1>Hola, {{ user.username }}</h1>
+    <p>Tu sistema de planificacion y reservas turisticas ya esta conectado a Django.</p>
+  </div>
+  <a class="btn btn-light" href="{% url 'reservas:create' %}">Nueva reserva</a>
+</section>
+
+<section class="grid metrics-grid">
+  <article class="card metric tilt-card tone-turquoise reveal-pending is-revealed">
+    <span class="card-spotlight" aria-hidden="true"></span>
+    <div class="metric-top"><div class="metric-icon">CL</div><span class="metric-change">Base total</span></div>
+    <strong class="metric-value">{{ total_clientes }}</strong><span class="metric-label">Clientes</span>
+    <div class="metric-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </article>
+  <article class="card metric tilt-card tone-blue reveal-pending is-revealed">
+    <span class="card-spotlight" aria-hidden="true"></span>
+    <div class="metric-top"><div class="metric-icon">DS</div><span class="metric-change">Oferta activa</span></div>
+    <strong class="metric-value">{{ total_paquetes }}</strong><span class="metric-label">Destinos</span>
+    <div class="metric-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </article>
+  <article class="card metric tilt-card tone-purple reveal-pending is-revealed">
+    <span class="card-spotlight" aria-hidden="true"></span>
+    <div class="metric-top"><div class="metric-icon">RS</div><span class="metric-change">Movimiento</span></div>
+    <strong class="metric-value">{{ total_reservas }}</strong><span class="metric-label">Reservas</span>
+    <div class="metric-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </article>
+  <article class="card metric tilt-card tone-orange reveal-pending is-revealed">
+    <span class="card-spotlight" aria-hidden="true"></span>
+    <div class="metric-top"><div class="metric-icon">PD</div><span class="metric-change">Seguimiento</span></div>
+    <strong class="metric-value">{{ reservas_pendientes }}</strong><span class="metric-label">Pendientes</span>
+    <div class="metric-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </article>
+</section>
+
+<section class="section featured-reservations reveal-pending is-revealed">
+  <div class="section-head">
+    <div><span class="eyebrow">En movimiento</span><h2>Reservas recientes</h2></div>
+    <a class="link" href="{% url 'reservas:list' %}">Ver todas</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Reserva</th><th>Cliente</th><th>Destino</th><th>Personas</th><th>Estado</th><th>Total</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for reserva in reservas_recientes %}
+          <tr>
+            <td><strong>#{{ reserva.pk|stringformat:"04d" }}</strong></td>
+            <td>
+              <div class="table-person">
+                <div class="avatar">{{ reserva.cliente.nombres|slice:":1" }}{{ reserva.cliente.apellidos|slice:":1" }}</div>
+                <div><strong>{{ reserva.cliente.nombre_completo }}</strong><span>{{ reserva.cliente.email }}</span></div>
+              </div>
+            </td>
+            <td><strong>{{ reserva.paquete.destino }}</strong><br><span class="muted">{{ reserva.paquete.nombre }}</span></td>
+            <td>{{ reserva.cantidad_personas }}</td>
+            <td><span class="badge {{ reserva.estado }}">{{ reserva.get_estado_display }}</span></td>
+            <td><strong>${{ reserva.total }}</strong></td>
+            <td><a class="action-btn" title="Ver detalle" href="{% url 'reservas:detail' reserva.pk %}">Ver</a></td>
+          </tr>
+        {% empty %}
+          <tr><td class="empty-row" colspan="7">Aun no hay reservas registradas.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section grid dashboard-charts reveal-pending is-revealed">
+  <article class="card chart-card reveal-pending is-revealed">
+    <div class="card-title"><div><h2>Destinos activos</h2><span class="muted">Paquetes disponibles para reservar</span></div><a class="link" href="{% url 'paquetes:list' %}">Ver todos</a></div>
+    <div class="chart destination-chart">
+      {% for paquete in paquetes_recientes %}
+        <div class="bar-row">
+          <div class="chart-destination">
+            <span>{{ forloop.counter }}</span>
+            {% if paquete.imagen_url %}
+              <img src="{{ paquete.imagen_url }}" alt="">
+            {% else %}
+              <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=500&q=80" alt="">
+            {% endif %}
+            <strong>{{ paquete.destino }}</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:{{ paquete.cupos_disponibles }}0%"></div></div>
+          <strong>{{ paquete.cupos_disponibles }}</strong>
+        </div>
+      {% empty %}
+        <p class="muted">Aun no hay paquetes registrados.</p>
+      {% endfor %}
+    </div>
+  </article>
+  <article class="card pulse-card reveal-pending is-revealed">
+    <div class="card-title"><div><h2>Ingresos confirmados</h2><span class="muted">Reservas en estado confirmado</span></div></div>
+    <div class="pulse-ring"><div><strong>${{ ingresos_confirmados }}</strong><span>confirmado</span></div></div>
+    <div class="pulse-legend">
+      <span><i></i> Clientes <b>{{ total_clientes }}</b></span>
+      <span><i></i> Paquetes <b>{{ total_paquetes }}</b></span>
+      <span><i></i> Reservas <b>{{ total_reservas }}</b></span>
+    </div>
+  </article>
+</section>
+{% endblock %}
