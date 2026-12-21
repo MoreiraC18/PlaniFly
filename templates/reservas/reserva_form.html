@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Reserva - PlaniFly{% endblock %}
+{% block data_page %}reserva-form{% endblock %}
+{% block topbar_title %}{% if object %}Editar reserva{% else %}Nueva reserva{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page-head reveal-pending is-revealed">
+  <div>
+    <span class="eyebrow">Reservas</span>
+    <h1>{% if object %}Editar reserva{% else %}Nueva reserva{% endif %}</h1>
+    <p>Asocia un cliente con un paquete turistico y calcula el total automaticamente.</p>
+  </div>
+  <div class="head-actions"><a class="btn secondary" href="{% url 'reservas:list' %}">Volver</a></div>
+</div>
+
+<form class="card form-panel django-form" method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+    <div class="django-message error">{{ form.non_field_errors }}</div>
+  {% endif %}
+  <div class="form-grid">
+    {% for field in form %}
+      <div class="form-field {% if field.name == 'observaciones' %}full{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}
+          <span class="field-errors">{{ error }}</span>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="form-actions">
+    <button class="btn" type="submit">Guardar</button>
+    <a class="btn secondary" href="{% url 'reservas:list' %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

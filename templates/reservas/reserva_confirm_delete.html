@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Eliminar reserva - PlaniFly{% endblock %}
+{% block data_page %}reserva-eliminar{% endblock %}
+{% block topbar_title %}Eliminar reserva{% endblock %}
+
+{% block content %}
+<div class="delete-panel card">
+  <div class="delete-icon">!</div>
+  <h1>Eliminar reserva</h1>
+  <p class="muted">Se eliminara la reserva <strong>#{{ object.pk|stringformat:"04d" }}</strong> de {{ object.cliente.nombre_completo }}.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions" style="justify-content:center">
+      <button class="btn danger" type="submit">Eliminar</button>
+      <a class="btn secondary" href="{% url 'reservas:list' %}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

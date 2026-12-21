@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Reservas - PlaniFly{% endblock %}
+{% block data_page %}reservas{% endblock %}
+{% block topbar_title %}Gestion de reservas{% endblock %}
+
+{% block content %}
+<div class="page-head reveal-pending is-revealed">
+  <div>
+    <span class="eyebrow">PlaniFly</span>
+    <h1>Reservas</h1>
+    <p>Consulta y gestiona las reservas creadas desde Django.</p>
+  </div>
+  <div class="head-actions"><a class="btn" href="{% url 'reservas:create' %}">Nueva reserva</a></div>
+</div>
+
+<section class="summary-strip">
+  <article class="card metric tone-blue"><div class="metric-top"><div class="metric-icon">RS</div><span class="metric-change">Total</span></div><strong class="metric-value">{{ total_reservas }}</strong><span class="metric-label">Reservas</span></article>
+  <article class="card metric tone-orange"><div class="metric-top"><div class="metric-icon">PD</div><span class="metric-change">Seguimiento</span></div><strong class="metric-value">{{ reservas_pendientes }}</strong><span class="metric-label">Pendientes</span></article>
+  <article class="card metric tone-green"><div class="metric-top"><div class="metric-icon">OK</div><span class="metric-change">Confirmadas</span></div><strong class="metric-value">{{ reservas_confirmadas }}</strong><span class="metric-label">Confirmadas</span></article>
+  <article class="card metric tone-purple"><div class="metric-top"><div class="metric-icon">FL</div><span class="metric-change">Filtro</span></div><strong class="metric-value">{{ resultados }}</strong><span class="metric-label">Resultados</span></article>
+</section>
+
+<form class="toolbar" method="get">
+  <div class="search-box"><input name="q" value="{{ q }}" placeholder="Buscar cliente, destino o paquete"></div>
+  <select name="estado" style="width:190px">
+    <option value="">Todos los estados</option>
+    {% for value, label in estados %}
+      <option value="{{ value }}" {% if estado == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn secondary" type="submit">Filtrar</button>
+  <a class="btn secondary" href="{% url 'reservas:list' %}">Limpiar</a>
+</form>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Reserva</th><th>Cliente</th><th>Destino</th><th>Viaje</th><th>Personas</th><th>Estado</th><th>Total</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for reserva in reservas %}
+        <tr>
+          <td><strong>#{{ reserva.pk|stringformat:"04d" }}</strong></td>
+          <td>
+            <div class="table-person">
+              <div class="avatar">{{ reserva.cliente.nombres|slice:":1" }}{{ reserva.cliente.apellidos|slice:":1" }}</div>
+              <div><strong>{{ reserva.cliente.nombre_completo }}</strong><span>{{ reserva.cliente.email }}</span></div>
+            </div>
+          </td>
+          <td><strong>{{ reserva.paquete.destino }}</strong><br><span class="muted">{{ reserva.paquete.nombre }}</span></td>
+          <td>{{ reserva.paquete.fecha_salida|date:"d/m/Y" }}</td>
+          <td>{{ reserva.cantidad_personas }}</td>
+          <td><span class="badge {{ reserva.estado }}">{{ reserva.get_estado_display }}</span></td>
+          <td><strong>${{ reserva.total }}</strong></td>
+          <td>
+            <div class="row-actions">
+              <a class="btn small" href="{% url 'reservas:detail' reserva.pk %}">Ver</a>
+              <a class="btn secondary small" href="{% url 'reservas:update' reserva.pk %}">Editar</a>
+              <a class="action-btn danger" href="{% url 'reservas:delete' reserva.pk %}">Del</a>
+            </div>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td class="empty-row" colspan="8">No hay reservas registradas.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% include "includes/pagination.html" %}
+{% endblock %}

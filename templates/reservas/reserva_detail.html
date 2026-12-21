@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle reserva - PlaniFly{% endblock %}
+{% block data_page %}reserva-detalle{% endblock %}
+{% block topbar_title %}Detalle de reserva{% endblock %}
+
+{% block content %}
+<div class="page-head reveal-pending is-revealed">
+  <div>
+    <span class="eyebrow">Reserva</span>
+    <h1>Reserva #{{ object.pk|stringformat:"04d" }}</h1>
+    <p>{{ object.cliente.nombre_completo }} - {{ object.paquete.destino }}</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn secondary" href="{% url 'reservas:list' %}">Volver</a>
+    <a class="btn" href="{% url 'reservas:update' object.pk %}">Editar</a>
+  </div>
+</div>
+
+<section class="card detail-grid">
+  <div class="detail-item"><span>Cliente</span><strong>{{ object.cliente.nombre_completo }}</strong></div>
+  <div class="detail-item"><span>Paquete</span><strong>{{ object.paquete.nombre }}</strong></div>
+  <div class="detail-item"><span>Destino</span><strong>{{ object.paquete.destino }}, {{ object.paquete.pais }}</strong></div>
+  <div class="detail-item"><span>Personas</span><strong>{{ object.cantidad_personas }}</strong></div>
+  <div class="detail-item"><span>Estado</span><strong>{{ object.get_estado_display }}</strong></div>
+  <div class="detail-item"><span>Total</span><strong>${{ object.total }}</strong></div>
+  <div class="detail-item"><span>Fecha de reserva</span><strong>{{ object.fecha_reserva|date:"d/m/Y H:i" }}</strong></div>
+  <div class="detail-item"><span>Salida</span><strong>{{ object.paquete.fecha_salida|date:"d/m/Y" }}</strong></div>
+</section>
+
+{% if object.observaciones %}
+  <section class="card" style="margin-top:16px">
+    <span class="eyebrow">Observaciones</span>
+    <p class="muted" style="margin-bottom:0">{{ object.observaciones }}</p>
+  </section>
+{% endif %}
+{% endblock %}
