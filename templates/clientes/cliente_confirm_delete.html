@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Eliminar cliente - PlaniFly{% endblock %}
+{% block data_page %}cliente-eliminar{% endblock %}
+{% block topbar_title %}Eliminar cliente{% endblock %}
+
+{% block content %}
+<div class="delete-panel card">
+  <div class="delete-icon">!</div>
+  <h1>Eliminar cliente</h1>
+  <p class="muted">Se eliminara el registro de <strong>{{ object.nombre_completo }}</strong>.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions" style="justify-content:center">
+      <button class="btn danger" type="submit">Eliminar</button>
+      <a class="btn secondary" href="{% url 'clientes:list' %}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

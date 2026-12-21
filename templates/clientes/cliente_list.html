@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Clientes - PlaniFly{% endblock %}
+{% block data_page %}clientes{% endblock %}
+{% block topbar_title %}Gestion de clientes{% endblock %}
+
+{% block content %}
+<div class="page-head reveal-pending is-revealed">
+  <div>
+    <span class="eyebrow">PlaniFly</span>
+    <h1>Clientes</h1>
+    <p>Vista CRM para consultar datos de contacto y actividad de viajeros.</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn" href="{% url 'clientes:create' %}">Registrar cliente</a>
+  </div>
+</div>
+
+<section class="grid four">
+  <article class="card metric tone-blue reveal-pending is-revealed">
+    <div class="metric-top"><div class="metric-icon">CL</div><span class="metric-change">Base total</span></div>
+    <strong class="metric-value">{{ total_clientes }}</strong><span class="metric-label">Viajeros registrados</span>
+  </article>
+  <article class="card metric tone-green reveal-pending is-revealed">
+    <div class="metric-top"><div class="metric-icon">AC</div><span class="metric-change">Disponibles</span></div>
+    <strong class="metric-value">{{ clientes_activos }}</strong><span class="metric-label">Clientes activos</span>
+  </article>
+  <article class="card metric tone-orange reveal-pending is-revealed">
+    <div class="metric-top"><div class="metric-icon">IN</div><span class="metric-change">Seguimiento</span></div>
+    <strong class="metric-value">{{ clientes_inactivos }}</strong><span class="metric-label">Clientes inactivos</span>
+  </article>
+  <article class="card metric tone-purple reveal-pending is-revealed">
+    <div class="metric-top"><div class="metric-icon">RS</div><span class="metric-change">Filtro actual</span></div>
+    <strong class="metric-value">{{ resultados }}</strong><span class="metric-label">Resultados</span>
+  </article>
+</section>
+
+<form class="toolbar" method="get">
+  <div class="search-box"><input name="q" value="{{ q }}" placeholder="Buscar por cedula, nombre, correo o ciudad"></div>
+  <button class="btn secondary" type="submit">Buscar</button>
+  <a class="btn secondary" href="{% url 'clientes:list' %}">Limpiar</a>
+</form>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Cliente</th><th>Contacto</th><th>Ciudad</th><th>Registro</th><th>Estado</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for cliente in clientes %}
+        <tr>
+          <td>
+            <div class="table-person">
+              <div class="avatar">{{ cliente.nombres|slice:":1" }}{{ cliente.apellidos|slice:":1" }}</div>
+              <div><strong>{{ cliente.nombre_completo }}</strong><span>{{ cliente.cedula }}</span></div>
+            </div>
+          </td>
+          <td>{{ cliente.telefono }}<br><span class="muted">{{ cliente.email }}</span></td>
+          <td>{{ cliente.ciudad }}</td>
+          <td>{{ cliente.fecha_registro|date:"d/m/Y" }}</td>
+          <td>
+            {% if cliente.activo %}
+              <span class="badge activo">Activo</span>
+            {% else %}
+              <span class="badge inactivo">Inactivo</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="row-actions">
+              <a class="btn small" href="{% url 'clientes:detail' cliente.pk %}">Ver perfil</a>
+              <a class="btn secondary small" href="{% url 'clientes:update' cliente.pk %}">Editar</a>
+              <a class="action-btn danger" href="{% url 'clientes:delete' cliente.pk %}" title="Eliminar">Del</a>
+            </div>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td class="empty-row" colspan="6">No hay clientes registrados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% include "includes/pagination.html" %}
+{% endblock %}
