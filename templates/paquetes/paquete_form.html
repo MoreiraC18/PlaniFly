@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Destino - PlaniFly{% endblock %}
+{% block data_page %}destino-form{% endblock %}
+{% block topbar_title %}{% if object %}Editar destino{% else %}Nuevo destino{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page-head reveal-pending is-revealed">
+  <div>
+    <span class="eyebrow">Destinos</span>
+    <h1>{% if object %}Editar paquete turistico{% else %}Nuevo paquete turistico{% endif %}</h1>
+    <p>Define destino, fechas, precio y cupos para la venta.</p>
+  </div>
+  <div class="head-actions"><a class="btn secondary" href="{% url 'paquetes:list' %}">Volver</a></div>
+</div>
+
+<form class="card form-panel django-form" method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+    <div class="django-message error">{{ form.non_field_errors }}</div>
+  {% endif %}
+  <div class="form-grid">
+    {% for field in form %}
+      <div class="form-field {% if field.name == 'descripcion' or field.name == 'imagen_url' or field.name == 'activo' %}full{% endif %}">
+        {% if field.name == 'activo' %}
+          <div class="form-check">
+            {{ field }}
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          </div>
+        {% else %}
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+        {% endif %}
+        {% for error in field.errors %}
+          <span class="field-errors">{{ error }}</span>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="form-actions">
+    <button class="btn" type="submit">Guardar</button>
+    <a class="btn secondary" href="{% url 'paquetes:list' %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Eliminar destino - PlaniFly{% endblock %}
+{% block data_page %}destino-eliminar{% endblock %}
+{% block topbar_title %}Eliminar destino{% endblock %}
+
+{% block content %}
+<div class="delete-panel card">
+  <div class="delete-icon">!</div>
+  <h1>Eliminar paquete</h1>
+  <p class="muted">Se eliminara <strong>{{ object.nombre }}</strong> y sus reservas asociadas.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions" style="justify-content:center">
+      <button class="btn danger" type="submit">Eliminar</button>
+      <a class="btn secondary" href="{% url 'paquetes:list' %}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

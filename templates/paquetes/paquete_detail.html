@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle destino - PlaniFly{% endblock %}
+{% block data_page %}destino-detalle{% endblock %}
+{% block topbar_title %}Detalle de destino{% endblock %}
+
+{% block content %}
+<div class="page-head reveal-pending is-revealed">
+  <div>
+    <span class="eyebrow">Paquete turistico</span>
+    <h1>{{ object.nombre }}</h1>
+    <p>{{ object.destino }}, {{ object.pais }}</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn secondary" href="{% url 'paquetes:list' %}">Volver</a>
+    <a class="btn secondary" href="{% url 'paquetes:update' object.pk %}">Editar</a>
+    <a class="btn" href="{% url 'reservas:create' %}">Reservar</a>
+  </div>
+</div>
+
+<section class="card detail-hero">
+  <div class="destination-media skeleton">
+    {% if object.imagen_url %}
+      <img class="destination-image media-image" src="{{ object.imagen_url }}" alt="{{ object.destino }}">
+    {% else %}
+      <img class="destination-image media-image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85" alt="{{ object.destino }}">
+    {% endif %}
+  </div>
+  <div>
+    <span class="badge activo">{{ object.get_tipo_display }}</span>
+    <h2>{{ object.destino }}</h2>
+    <p class="muted">{{ object.descripcion }}</p>
+  </div>
+</section>
+
+<section class="card detail-grid">
+  <div class="detail-item"><span>Salida</span><strong>{{ object.fecha_salida|date:"d/m/Y" }}</strong></div>
+  <div class="detail-item"><span>Retorno</span><strong>{{ object.fecha_retorno|date:"d/m/Y" }}</strong></div>
+  <div class="detail-item"><span>Duracion</span><strong>{{ object.duracion_dias }} dias</strong></div>
+  <div class="detail-item"><span>Precio</span><strong>${{ object.precio }}</strong></div>
+  <div class="detail-item"><span>Cupos totales</span><strong>{{ object.cupos_totales }}</strong></div>
+  <div class="detail-item"><span>Cupos disponibles</span><strong>{{ object.cupos_disponibles }}</strong></div>
+</section>
+{% endblock %}

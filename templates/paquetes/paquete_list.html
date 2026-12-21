@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Destinos - PlaniFly{% endblock %}
+{% block data_page %}destinos{% endblock %}
+{% block topbar_title %}Destinos y paquetes{% endblock %}
+
+{% block content %}
+<section class="catalog-hero parallax" style="background-image:linear-gradient(90deg,rgba(3,33,59,.86),rgba(3,33,59,.22)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1900&q=90')">
+  <span class="eyebrow light">Paquetes turisticos</span>
+  <h1>Encuentra un lugar que<br><em>te cambie el ritmo.</em></h1>
+  <p>Administra destinos, fechas, precios y cupos disponibles.</p>
+</section>
+
+<div class="page-head reveal-pending is-revealed">
+  <div>
+    <span class="eyebrow">PlaniFly</span>
+    <h1>Explora por destino</h1>
+    <p>Cada tarjeta se alimenta desde la base de datos de Django.</p>
+  </div>
+  <div class="head-actions"><a class="btn" href="{% url 'paquetes:create' %}">Nuevo destino</a></div>
+</div>
+
+<section class="summary-strip">
+  <article class="card metric tone-turquoise"><div class="metric-top"><div class="metric-icon">DS</div><span class="metric-change">Total</span></div><strong class="metric-value">{{ total_paquetes }}</strong><span class="metric-label">Destinos</span></article>
+  <article class="card metric tone-green"><div class="metric-top"><div class="metric-icon">AC</div><span class="metric-change">Activos</span></div><strong class="metric-value">{{ paquetes_activos }}</strong><span class="metric-label">Disponibles</span></article>
+  <article class="card metric tone-orange"><div class="metric-top"><div class="metric-icon">IN</div><span class="metric-change">Pausados</span></div><strong class="metric-value">{{ paquetes_inactivos }}</strong><span class="metric-label">Inactivos</span></article>
+  <article class="card metric tone-purple"><div class="metric-top"><div class="metric-icon">RS</div><span class="metric-change">Filtro</span></div><strong class="metric-value">{{ resultados }}</strong><span class="metric-label">Resultados</span></article>
+</section>
+
+<form class="toolbar" method="get">
+  <div class="search-box"><input name="q" value="{{ q }}" placeholder="Buscar destino, pais o descripcion"></div>
+  <select name="tipo" style="width:210px">
+    <option value="">Todos los tipos</option>
+    {% for value, label in tipos %}
+      <option value="{{ value }}" {% if tipo == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn secondary" type="submit">Filtrar</button>
+  <a class="btn secondary" href="{% url 'paquetes:list' %}">Limpiar</a>
+</form>
+
+<div class="grid three" id="destinationGrid">
+  {% for paquete in paquetes %}
+    <article class="card destination-card tilt-card reveal-pending is-revealed">
+      <span class="card-spotlight" aria-hidden="true"></span>
+      <div class="destination-media skeleton">
+        {% if paquete.imagen_url %}
+          <img class="destination-image media-image" loading="lazy" src="{{ paquete.imagen_url }}" alt="{{ paquete.destino }}">
+        {% else %}
+          <img class="destination-image media-image" loading="lazy" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=85" alt="{{ paquete.destino }}">
+        {% endif %}
+        <div class="destination-badges"><span>{{ paquete.get_tipo_display }}</span></div>
+        <div class="destination-rating"><strong>{{ paquete.cupos_disponibles }}</strong><small> cupos</small></div>
+      </div>
+      <div class="destination-body flex min-h-[310px] flex-col">
+        <div class="destination-meta">
+          <div><span class="destination-location">{{ paquete.pais }}</span><h3>{{ paquete.destino }}</h3></div>
+          {% if paquete.activo %}<span class="badge activo">Activo</span>{% else %}<span class="badge inactivo">Inactivo</span>{% endif %}
+        </div>
+        <p>{{ paquete.descripcion|truncatewords:20 }}</p>
+        <div class="mt-4 grid grid-cols-2 gap-2 text-[11px]">
+          <div class="rounded-xl bg-slate-50 p-3 dark:bg-slate-950"><span class="block text-slate-500">Salida</span><strong class="mt-1 block">{{ paquete.fecha_salida|date:"d/m/Y" }}</strong></div>
+          <div class="rounded-xl bg-slate-50 p-3 dark:bg-slate-950"><span class="block text-slate-500">Duracion</span><strong class="mt-1 block">{{ paquete.duracion_dias }} dias</strong></div>
+        </div>
+        <div class="package-actions">
+          <div class="mb-3 flex items-end justify-between gap-3">
+            <div class="price"><small>Desde</small>${{ paquete.precio }} <small>/ persona</small></div>
+            <a class="link" href="{% url 'paquetes:detail' paquete.pk %}">Conocer lugar</a>
+          </div>
+          <div class="row-actions">
+            <a class="btn small" href="{% url 'reservas:create' %}">Reservar</a>
+            <a class="btn secondary small" href="{% url 'paquetes:update' paquete.pk %}">Editar</a>
+            <a class="action-btn danger" href="{% url 'paquetes:delete' paquete.pk %}">Del</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  {% empty %}
+    <div class="card empty-row">No hay paquetes registrados.</div>
+  {% endfor %}
+</div>
+
+{% include "includes/pagination.html" %}
+{% endblock %}
