@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}PlaniFly - Iniciar sesion{% endblock %}
+{% block data_page %}login{% endblock %}
+
+{% block public_content %}
+<div class="public-page">
+  <div class="ambient-scene" aria-hidden="true">
+    <i class="ambient-blob blob-one"></i>
+    <i class="ambient-blob blob-two"></i>
+    <i class="ambient-blob blob-three"></i>
+    <div class="particle-field">
+      <span style="--particle:0"></span><span style="--particle:1"></span><span style="--particle:2"></span><span style="--particle:3"></span>
+      <span style="--particle:4"></span><span style="--particle:5"></span><span style="--particle:6"></span><span style="--particle:7"></span>
+      <span style="--particle:8"></span><span style="--particle:9"></span><span style="--particle:10"></span><span style="--particle:11"></span>
+    </div>
+  </div>
+
+  <section class="public-panel">
+    <div class="public-top">
+      <a class="brand" href="{% url 'login' %}">
+        <span class="brand-mark"><span>PF</span></span><span>Plani<span>Fly</span></span>
+      </a>
+      <button class="icon-button theme-toggle" data-theme-toggle type="button" aria-label="Cambiar tema"></button>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-heading">
+        <span class="eyebrow">Bienvenido de vuelta</span>
+        <h1>Viajar comienza con <em>imaginarlo.</em></h1>
+        <p class="muted">Inicia sesion para gestionar clientes, destinos y reservas turisticas.</p>
+      </div>
+
+      {% if form.errors %}
+        <div class="django-message error">Usuario o contrasena incorrectos.</div>
+      {% endif %}
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="field auth-field">
+          <label class="required" for="id_username">Usuario</label>
+          <input id="id_username" name="username" type="text" placeholder="Usuario" autocomplete="username" autofocus required>
+        </div>
+        <div class="field auth-field">
+          <label class="required" for="id_password">Contrasena</label>
+          <input id="id_password" name="password" type="password" placeholder="Contrasena" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-gradient" type="submit">Comenzar aventura</button>
+      </form>
+
+    </div>
+  </section>
+
+  <aside class="public-visual parallax" style="background-image:linear-gradient(180deg,rgba(4,22,45,.05),rgba(4,22,45,.82)),url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1900&q=90')">
+    <div class="hero-depth-layer depth-grid" aria-hidden="true"></div>
+    <div class="visual-copy">
+      <span class="eyebrow light">Sistema turistico</span>
+      <h2>Tu proxima historia empieza aqui.</h2>
+      <p>Administra paquetes, cupos y reservas con datos reales en Django.</p>
+      <div class="visual-stats">
+        <span><strong>3</strong> modulos</span>
+        <span><strong>CRUD</strong> completo</span>
+        <span><strong>MySQL</strong> listo</span>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
