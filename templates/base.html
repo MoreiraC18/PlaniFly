@@ -1,0 +1,101 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PlaniFly: sistema Django para planificacion y reservas de viajes turisticos.">
+  <title>{% block title %}PlaniFly{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'planifly-ui/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'planifly-ui/css/django.css' %}">
+  <script src="{% static 'planifly-ui/js/django.js' %}" defer></script>
+</head>
+<body data-page="{% block data_page %}app{% endblock %}">
+  <div id="app">
+    {% if user.is_authenticated %}
+      <div class="app-shell">
+        <div class="ambient-scene" aria-hidden="true">
+          <i class="ambient-blob blob-one"></i>
+          <i class="ambient-blob blob-two"></i>
+          <i class="ambient-blob blob-three"></i>
+          <div class="particle-field">
+            <span style="--particle:0"></span><span style="--particle:1"></span><span style="--particle:2"></span><span style="--particle:3"></span>
+            <span style="--particle:4"></span><span style="--particle:5"></span><span style="--particle:6"></span><span style="--particle:7"></span>
+            <span style="--particle:8"></span><span style="--particle:9"></span><span style="--particle:10"></span><span style="--particle:11"></span>
+          </div>
+        </div>
+
+        <aside class="sidebar sidebar-scroll">
+          <a class="brand" href="{% url 'core:home' %}">
+            <span class="brand-mark"><span>PF</span></span><span>Plani<span>Fly</span></span>
+          </a>
+          <div class="nav-label">Gestion</div>
+          <nav class="nav-list">
+            <a class="nav-link {% if request.resolver_match.namespace == 'core' %}active{% endif %}" href="{% url 'core:home' %}">
+              <span class="nav-icon">IN</span><span>Inicio</span>
+            </a>
+            <a class="nav-link {% if request.resolver_match.namespace == 'clientes' %}active{% endif %}" href="{% url 'clientes:list' %}">
+              <span class="nav-icon">CL</span><span>Clientes</span>
+            </a>
+            <a class="nav-link {% if request.resolver_match.namespace == 'paquetes' %}active{% endif %}" href="{% url 'paquetes:list' %}">
+              <span class="nav-icon">DS</span><span>Destinos</span>
+            </a>
+            <a class="nav-link {% if request.resolver_match.namespace == 'reservas' %}active{% endif %}" href="{% url 'reservas:list' %}">
+              <span class="nav-icon">RS</span><span>Reservas</span>
+            </a>
+            <a class="nav-link" href="/admin/">
+              <span class="nav-icon">AD</span><span>Admin Django</span>
+            </a>
+          </nav>
+          <div class="sidebar-promo">
+            <span>Plus del taller</span>
+            <strong>Login y dashboard</strong>
+            <a href="{% url 'reservas:create' %}">Nueva reserva</a>
+          </div>
+          <div class="sidebar-footer">
+            <div class="user-mini">
+              <span class="avatar">{{ user.username|slice:":2"|upper }}</span>
+              <div><strong>{{ user.username }}</strong><span>administrador</span></div>
+            </div>
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button class="logout" type="submit"><span>Cerrar sesion</span></button>
+            </form>
+          </div>
+        </aside>
+
+        <main class="main">
+          <header class="topbar">
+            <div class="top-actions">
+              <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu">
+                <span class="hamburger-lines"></span>
+              </button>
+              <h2>{% block topbar_title %}Panel administrativo{% endblock %}</h2>
+            </div>
+            <div class="top-actions">
+              <div class="top-search"><span>Buscar experiencias...</span><kbd>Ctrl K</kbd></div>
+              <button class="icon-button theme-toggle" data-theme-toggle type="button" aria-label="Cambiar tema"></button>
+              <span class="avatar">{{ user.username|slice:":2"|upper }}</span>
+            </div>
+          </header>
+
+          <div class="content" id="view">
+            {% if messages %}
+              <div class="django-messages">
+                {% for message in messages %}
+                  <div class="django-message {{ message.tags|default:'info' }}">{{ message }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+            {% block content %}{% endblock %}
+          </div>
+        </main>
+      </div>
+    {% else %}
+      {% block public_content %}
+        {% block content_public_fallback %}{% endblock %}
+      {% endblock %}
+    {% endif %}
+  </div>
+</body>
+</html>
