@@ -1,0 +1,303 @@
+.brand-mark span,
+.nav-icon {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.hamburger-lines,
+.hamburger-lines::before,
+.hamburger-lines::after {
+  background: currentColor;
+  border-radius: 999px;
+  display: block;
+  height: 2px;
+  width: 18px;
+}
+
+.hamburger-lines {
+  position: relative;
+}
+
+.hamburger-lines::before,
+.hamburger-lines::after {
+  content: "";
+  left: 0;
+  position: absolute;
+}
+
+.hamburger-lines::before {
+  top: -6px;
+}
+
+.hamburger-lines::after {
+  top: 6px;
+}
+
+.django-messages {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.django-message {
+  border: 1px solid rgba(20, 184, 166, 0.25);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 18px 55px rgba(15, 23, 42, 0.08);
+  color: #0f766e;
+  font-weight: 750;
+  padding: 14px 16px;
+}
+
+.django-message.error,
+.django-message.danger {
+  border-color: rgba(239, 68, 68, 0.25);
+  color: #b91c1c;
+}
+
+.form-panel {
+  max-width: 980px;
+}
+
+.django-form {
+  display: grid;
+  gap: 20px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field label,
+.form-label {
+  color: var(--text);
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.form-control,
+.form-select,
+.django-form input,
+.django-form select,
+.django-form textarea,
+.auth-field input {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 16px;
+  color: var(--text);
+  min-height: 48px;
+  outline: none;
+  padding: 12px 14px;
+  width: 100%;
+}
+
+.django-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-control:focus,
+.form-select:focus,
+.django-form input:focus,
+.django-form select:focus,
+.django-form textarea:focus,
+.auth-field input:focus {
+  border-color: rgba(20, 184, 166, 0.75);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.12);
+}
+
+.form-check {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  min-height: 48px;
+}
+
+.form-check-input {
+  height: 18px;
+  min-height: 18px;
+  width: 18px;
+}
+
+.field-errors,
+.invalid-feedback {
+  color: #dc2626;
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.form-actions,
+.head-actions,
+.row-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn.danger,
+.action-btn.danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.btn.secondary.danger {
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #b91c1c;
+}
+
+.table-wrap table {
+  width: 100%;
+}
+
+.empty-row {
+  color: var(--muted);
+  padding: 28px !important;
+  text-align: center;
+}
+
+.detail-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.detail-item {
+  background: rgba(248, 250, 252, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.detail-item span {
+  color: var(--muted);
+  display: block;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.detail-item strong {
+  display: block;
+  margin-top: 5px;
+}
+
+.delete-panel {
+  margin: 44px auto 0;
+  max-width: 560px;
+  text-align: center;
+}
+
+.delete-icon {
+  align-items: center;
+  background: #fee2e2;
+  border-radius: 22px;
+  color: #b91c1c;
+  display: inline-flex;
+  font-size: 22px;
+  font-weight: 900;
+  height: 62px;
+  justify-content: center;
+  margin-bottom: 16px;
+  width: 62px;
+}
+
+.pagination {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+}
+
+.page-link {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 14px;
+  color: var(--text);
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 800;
+  min-height: 38px;
+  padding: 0 14px;
+}
+
+.page-item.active .page-link {
+  background: #14b8a6;
+  border-color: #14b8a6;
+  color: #fff;
+}
+
+.page-item.disabled .page-link {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.auth-card form {
+  display: grid;
+  gap: 16px;
+}
+
+.demo-button {
+  cursor: pointer;
+}
+
+.public-panel .django-message {
+  margin-bottom: 16px;
+}
+
+.inline-form {
+  display: inline;
+}
+
+.inline-form button {
+  border: 0;
+}
+
+.destination-card .destination-body {
+  min-height: 300px;
+}
+
+.package-actions {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.summary-strip {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.summary-strip .metric {
+  min-height: 150px;
+}
+
+.small-muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status-text {
+  text-transform: capitalize;
+}
+
+@media (max-width: 900px) {
+  .form-grid,
+  .detail-grid,
+  .summary-strip {
+    grid-template-columns: 1fr;
+  }
+}
