@@ -1,0 +1,29 @@
+﻿<!-- =======================================================
+     RECURSO VISUAL DE DESTINO: MONTANITA
+     Ilustración SVG utilizada en tarjetas, detalles e itinerarios.
+     Los degradados y formas vectoriales construyen el paisaje.
+======================================================= -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#62c8ef"/><stop offset="1" stop-color="#fff0c5"/></linearGradient>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#16a7c7"/><stop offset="1" stop-color="#006c8b"/></linearGradient>
+    <linearGradient id="sand" x2="1" y2="1"><stop stop-color="#ffe0a0"/><stop offset="1" stop-color="#d99a52"/></linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#sky)"/>
+  <circle cx="955" cy="135" r="74" fill="#fff4b0" opacity=".9"/>
+  <path d="M0 330 Q180 292 365 325 T730 318 T1200 300 V720 H0Z" fill="url(#sea)"/>
+  <path d="M0 520 Q280 420 530 500 T1200 430 V720 H0Z" fill="url(#sand)"/>
+  <path d="M0 430 Q170 402 340 438 T690 430 T1040 410 T1200 415" fill="none" stroke="#ecffff" stroke-width="18" opacity=".9"/>
+  <path d="M120 464 Q270 430 425 470" fill="none" stroke="#fff" stroke-width="10" opacity=".8"/>
+  <g transform="translate(790 245)">
+    <path d="M24 270 Q38 120 72 0" stroke="#61472d" stroke-width="24" fill="none"/>
+    <path d="M69 15 Q10 8 0 58 Q50 68 76 28" fill="#179568"/>
+    <path d="M72 15 Q128 -7 153 37 Q110 67 77 30" fill="#1ea66f"/>
+    <path d="M73 17 Q44 -35 12 -18 Q24 27 68 31" fill="#39b77b"/>
+    <path d="M75 18 Q120 -26 151 -1 Q127 34 78 32" fill="#2aa66f"/>
+  </g>
+  <g fill="#fff" opacity=".75"><path d="M230 130q45-40 90 0q45-40 90 0"/><path d="M485 190q35-30 70 0q35-30 70 0"/></g>
+  <path d="M1010 425l34-58 34 58z" fill="#ff7b62"/><rect x="1019" y="425" width="50" height="45" fill="#fff3d1"/>
+  <text x="68" y="105" fill="#fff" font-family="Arial" font-size="30" font-weight="700" opacity=".92">COSTA DEL ECUADOR</text>
+</svg>
+

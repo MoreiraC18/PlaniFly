@@ -1,0 +1,28 @@
+﻿<!-- =======================================================
+     RECURSO VISUAL DE DESTINO: GALAPAGOS
+     Ilustración SVG utilizada en tarjetas, detalles e itinerarios.
+     Los degradados y formas vectoriales construyen el paisaje.
+======================================================= -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="gsky" x2="0" y2="1"><stop stop-color="#72d3eb"/><stop offset="1" stop-color="#d9fbf3"/></linearGradient>
+    <linearGradient id="gsea" x2="0" y2="1"><stop stop-color="#1fc4c9"/><stop offset="1" stop-color="#087389"/></linearGradient>
+    <linearGradient id="lava" x2="1" y2="1"><stop stop-color="#454a43"/><stop offset="1" stop-color="#171d1a"/></linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#gsky)"/>
+  <path d="M0 270q180-55 360 0t360 0t480 0v450H0z" fill="url(#gsea)"/>
+  <path d="M0 450q175-90 345 0q170 85 330 5q240-120 525-18v283H0z" fill="url(#lava)"/>
+  <path d="M810 295q75-95 154 0z" fill="#2a795d"/><path d="M930 300q80-120 172 0z" fill="#398968"/>
+  <path d="M70 370q150-35 280 4M710 365q140-40 285-3" fill="none" stroke="#d8ffff" stroke-width="14" opacity=".75"/>
+  <g transform="translate(435 430)" fill="#4d5b43" stroke="#2c3529" stroke-width="8">
+    <ellipse cx="170" cy="105" rx="150" ry="72"/>
+    <ellipse cx="300" cy="85" rx="58" ry="48"/>
+    <circle cx="324" cy="72" r="6" fill="#d6c55e" stroke="none"/>
+    <path d="M35 110Q-40 135-80 192Q25 175 92 137Z"/>
+    <path d="M98 145l-58 66 104-45M210 155l-4 72 67-73"/>
+    <path d="M90 51l25-48 28 50 30-60 28 61 35-48 16 61" fill="#657353"/>
+  </g>
+  <g fill="#fff" opacity=".82"><path d="M175 135q38-32 76 0q38-32 76 0"/><path d="M560 115q31-27 62 0q31-27 62 0"/></g>
+  <text x="68" y="105" fill="#fff" font-family="Arial" font-size="30" font-weight="700" opacity=".92">NATURALEZA EXTRAORDINARIA</text>
+</svg>
+

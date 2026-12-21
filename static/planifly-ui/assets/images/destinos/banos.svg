@@ -1,0 +1,22 @@
+﻿<!-- =======================================================
+     RECURSO VISUAL DE DESTINO: BANOS
+     Ilustración SVG utilizada en tarjetas, detalles e itinerarios.
+     Los degradados y formas vectoriales construyen el paisaje.
+======================================================= -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="bsky" x2="0" y2="1"><stop stop-color="#a9dce2"/><stop offset="1" stop-color="#eaf4df"/></linearGradient>
+    <linearGradient id="mount" x2="0" y2="1"><stop stop-color="#3f8765"/><stop offset="1" stop-color="#174d3a"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#f8ffff"/><stop offset="1" stop-color="#6cc9cb"/></linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bsky)"/>
+  <path d="M0 390L230 145l170 178L585 92l236 274L990 180l210 208v332H0Z" fill="#75a68b" opacity=".72"/>
+  <path d="M0 460L190 250l196 148 180-170 205 185 168-110 261 155v262H0Z" fill="url(#mount)"/>
+  <path d="M563 228q56 68 18 142q-41 75-22 145q20 75-48 205h210q-55-118-16-203q34-72-24-142q-52-63-28-147z" fill="url(#water)"/>
+  <path d="M588 266q36 53 4 105M624 307q25 49-4 100M596 455q41 64-8 132M651 475q27 55-1 115" stroke="#fff" stroke-width="12" fill="none" opacity=".8"/>
+  <g fill="#2e7150"><circle cx="110" cy="500" r="95"/><circle cx="230" cy="525" r="120"/><circle cx="935" cy="510" r="125"/><circle cx="1080" cy="525" r="112"/></g>
+  <g fill="#54a76d"><circle cx="45" cy="585" r="90"/><circle cx="350" cy="590" r="120"/><circle cx="820" cy="600" r="130"/><circle cx="1160" cy="610" r="100"/></g>
+  <path d="M0 625q250-75 480 0t720 0v95H0z" fill="#183f33"/>
+  <text x="68" y="105" fill="#fff" font-family="Arial" font-size="30" font-weight="700" opacity=".92">AVENTURA EN LOS ANDES</text>
+</svg>
+
